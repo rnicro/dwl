@@ -13,6 +13,6 @@ WLR_LIBS = `$(PKG_CONFIG) --libs wlroots-0.20`
 XWAYLAND =
 XLIBS =
 
-CFLAGS=-march=skylake -O2 -pipe
+CFLAGS = -O2 -pipe -march=skylake -mtune=skylake
 LDFLAGS=-Wl,-O1,--as-needed,-s
 CC = cc
