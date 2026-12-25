@@ -98,7 +98,7 @@ static const Key keys[]={
 };
 
 static const Button buttons[]={
-	{ MODKEY,BTN_LEFT,moveresize,{.ui=CurMove} },
+	{ 0, 0, NULL, {0} },
 };
 
 static const Axis axes[]={
