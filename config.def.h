@@ -60,7 +60,7 @@ static const enum libinput_config_tap_button_map button_map=LIBINPUT_CONFIG_TAP_
 #define SHCMD(cmd) { .v=(const char*[]){ "/bin/sh","-c",cmd,NULL } }
 
 static const char *termcmd[]={"foot",NULL};
-static const char *menucmd[]={"mew-run",NULL};
+static const char *menucmd[]={"sh ~/.config/mew/mew-status.sh",NULL};
 
 static const Key keys[]={
 	{ MODKEY,XKB_KEY_t,spawn,{.v=termcmd} },
@@ -83,8 +83,6 @@ static const Key keys[]={
 	TAGKEYS(XKB_KEY_1,0),
 	TAGKEYS(XKB_KEY_2,1),
 	TAGKEYS(XKB_KEY_3,2),
-	TAGKEYS(XKB_KEY_4,3),
-	TAGKEYS(XKB_KEY_5,4),
 
 	{ 0,XKB_KEY_XF86AudioMute,spawn,SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") },
 	{ 0,XKB_KEY_XF86AudioLowerVolume,spawn,SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 4%-") },
