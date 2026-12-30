@@ -13,7 +13,7 @@ static const float focuscolor[]=COLOR(0x3e434aff);
 static const float urgentcolor[]=COLOR(0x8b9199ff);
 static const float fullscreen_bg[]=COLOR(0x000000ff);
 
-#define TAGCOUNT 5
+#define TAGCOUNT 3
 
 static int log_level=WLR_ERROR;
 
@@ -59,12 +59,9 @@ static const enum libinput_config_tap_button_map button_map=LIBINPUT_CONFIG_TAP_
 
 #define SHCMD(cmd) { .v=(const char*[]){ "/bin/sh","-c",cmd,NULL } }
 
-static const char *termcmd[]={"foot",NULL};
-static const char *menucmd[]={"sh ~/.config/mew/mew-status.sh",NULL};
-
 static const Key keys[]={
-	{ MODKEY,XKB_KEY_t,spawn,{.v=termcmd} },
-	{ MODKEY,XKB_KEY_d,spawn,{.v=menucmd} },
+	{ MODKEY,XKB_KEY_t,spawn,SHCMD("sh \"$HOME/.config/mew/mew-status.sh\"") },
+	{ MODKEY,XKB_KEY_d,spawn,SHCMD("foot") },
 
 	{ 0,XKB_KEY_Print,spawn,SHCMD("grim ~/Pictures/$(date +'%Y-%m-%d_%H%M%S.png')") },
 	{ MODKEY,XKB_KEY_n,spawn,SHCMD("pkill wlsunset || wlsunset -t 4000 -T 4001") },
