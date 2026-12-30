@@ -7,7 +7,7 @@
     ( (hex)        & 0xFF) / 255.0f  \
 }
 
-/* Window behaviour */
+/* Window behaviour & appearance */
 static const int sloppyfocus                  = 1;
 static const int bypass_surface_visibility    = 0;
 static const unsigned int borderpx            = 1;
@@ -21,7 +21,7 @@ static const float urgentcolor[]    = COLOR(0x8b9199ff);
 static const float fullscreen_bg[]  = COLOR(0x000000ff);
 
 /* Workspaces count*/
-#define TAGCOUNT 3
+#define TAGCOUNT (3)
 
 /* Logging */
 static int log_level = WLR_ERROR;
@@ -66,7 +66,8 @@ static const uint32_t send_events_mode =
 	LIBINPUT_CONFIG_SEND_EVENTS_ENABLED;
 static const enum libinput_config_accel_profile accel_profile =
     LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE;
-static const double accel_speed = 0.4;
+static const double accel_speed =
+	0.4;
 static const enum libinput_config_tap_button_map button_map =
     LIBINPUT_CONFIG_TAP_MAP_LRM;
 
