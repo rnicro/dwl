@@ -94,14 +94,14 @@ static const Key keys[] = {
         SHCMD("pkill wlsunset || wlsunset -t 4000 -T 4001") },
 
     /* Window management */
-    { MODKEY, XKB_KEY_q, killclient, { 0 } },
-    { MODKEY, XKB_KEY_f, togglefullscreen, { 0 } },
-    { MODKEY, XKB_KEY_k, focusstack, { .i = +1 } },
-    { MODKEY, XKB_KEY_i, incnmaster, { .i = +1 } },
-    { MODKEY, XKB_KEY_o, incnmaster, { .i = -1 } },
-    { MODKEY, XKB_KEY_j, setmfact, { .f = -0.05f } },
-    { MODKEY, XKB_KEY_l, setmfact, { .f = +0.05f } },
-    { MODKEY, XKB_KEY_Return, zoom, { 0 } },
+    { MODKEY, XKB_KEY_q     , killclient      , { 0 } },
+    { MODKEY, XKB_KEY_f     , togglefullscreen, { 0 } },
+    { MODKEY, XKB_KEY_k     , focusstack      , { .i = +1 } },
+    { MODKEY, XKB_KEY_i     , incnmaster      , { .i = +1 } },
+    { MODKEY, XKB_KEY_o     , incnmaster      , { .i = -1 } },
+    { MODKEY, XKB_KEY_j     , setmfact        , { .f = -0.05f } },
+    { MODKEY, XKB_KEY_l     , setmfact        , { .f = +0.05f } },
+    { MODKEY, XKB_KEY_Return, zoom            , { 0 } },
 
     /* Workspace switching */
     TAGKEYS(XKB_KEY_1, 0),
@@ -122,11 +122,9 @@ static const Key keys[] = {
     { 0, XKB_KEY_XF86MonBrightnessUp, spawn,
         SHCMD("brightnessctl -q set +2%") },
 
-    /* Virtual terminals */
 #define CHVT(n) \
     { WLR_MODIFIER_CTRL | WLR_MODIFIER_ALT, XKB_KEY_F##n, chvt, { .ui = n } }
-    CHVT(1),
-    CHVT(2),
+    CHVT(1), CHVT(2),
 };
 
 /* Mouse button bindings */
