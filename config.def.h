@@ -84,7 +84,7 @@ static const enum libinput_config_tap_button_map button_map =
 static const Key keys[] = {
     /* Applications */
     { MODKEY, XKB_KEY_d, spawn,
-        SHCMD("sh \"$HOME/.config/mew/mew-status.sh\"") },
+        SHCMD("moth") },
     { MODKEY, XKB_KEY_t, spawn, SHCMD("foot") },
 
     /* Desktop utilities */
